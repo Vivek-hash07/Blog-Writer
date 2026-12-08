@@ -1,0 +1,27 @@
+[project]
+name = "blog-writer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Vivek", email = "viveksarvaiya1873@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.2",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.2",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.25",
+    "langgraph-cli[inmem]>=0.5.0",
+    "uvicorn>=0.56.0",
+    "watchdog>=7.1.1",
+]
+
+[project.scripts]
+blog-writer = "blog_writer:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
