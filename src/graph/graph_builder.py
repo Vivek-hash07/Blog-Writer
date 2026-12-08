@@ -21,10 +21,27 @@ class GraphBuilder:
 
         return self.graph
 
+    def build_language_graph(self):
+        self.blog_node_obj = BlogNode(self.llm)
+
+        self.graph.add_node("title_creation", self.blog_node_obj.title_creation)
+        self.graph.add_node("content_generation", self.blog_node_obj.content_generator)
+        self.graph.add_node("translation", self.blog_node_obj.translation)
+
+        self.graph.add_edge(START, "title_creation")
+        self.graph.add_edge("title_creation", "content_generation")
+        self.graph.add_edge("content_generation", "translation")
+        self.graph.add_edge("translation", END)
+        return self.graph
+
+
 
     def setup_graph(self, usecase):
+        self.graph = StateGraph(BlogState)
         if usecase == "topic":
             self.build_topic_graph()
+        if usecase == "language":
+            self.build_language_graph()
 
         return self.graph.compile()
 

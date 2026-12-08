@@ -1,5 +1,5 @@
 import uvicorn
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from src.graph.graph_builder import GraphBuilder
 from src.llm.groq_llm import Groq
 
@@ -18,13 +18,21 @@ if langsmith_api_key:
 @app.post('/blog')
 async def create_blogs(request:Request):
     data = await request.json()
-    topic = data.get("topic", "")
+    topic = str(data.get("topic", "")).strip()
+    language = str(data.get("language", "")).strip().lower()
+
+    if not topic:
+        raise HTTPException(status_code=400, detail="topic is required")
 
     groqllm = Groq()
     llm = groqllm.get_llm()
 
     graph_builder = GraphBuilder(llm)
-    if topic:
+
+    if language:
+        graph = graph_builder.setup_graph(usecase = "language")
+        state = graph.invoke({"topic": topic, "current_language": language})
+    else:
         graph = graph_builder.setup_graph(usecase = "topic")
         state = graph.invoke({"topic": topic})
 
